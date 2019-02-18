@@ -20,5 +20,65 @@ History table also will get cleaned up after some time interval.
 Triggers on After TJQueue Processed : Integrator can use this different purpose like maintain history permanently.
 
 ## Implementation Details
+---
 
+# Client. Message examples
 
+* [Delay](#delay)
+* [Expiration (TTL)](#expiration-ttl)
+* [Priority](#priority)
+* [Timestamp, Content type, Message id](#timestamp-content-type-message-id)
+ 
+## Delay 
+Message sent with a delay set is processed after the delay time exceed.
+Some brokers may not support it from scratch. 
+
+```php
+<?php
+
+$options = new JRegistry();
+$options->set('delay', 60); // seconds
+```
+
+## Expiration (TTL)
+
+The message may have an expiration or TTL (time to live). 
+The message is removed from the queue if the expiration exceeded but the message has not been consumed.
+For example it make sense to send a forgot password email within first few minutes, nobody needs it in an hour.
+
+```php
+<?php
+$options = new JRegistry();
+$options->set('expire', 60); // seconds
+```
+
+## Priority 
+
+You can set a priority If you want a message to be processed quicker than other messages in the queue.
+Client defines five priority constants:
+
+* `messagePriority::VERY_LOW`
+* `messagePriority::LOW`
+* `messagePriority::NORMAL` (**default**)
+* `messagePriority::HIGH`
+* `messagePriority::VERY_HIGH`
+
+```php
+<?php
+$options = new JRegistry();
+$options->set('messagePriority', 'NORMAL');
+```
+
+## Timestamp, Content type, Message id
+
+Those are self describing things. 
+Usually they are set by Client so you don't have to worry about them. 
+If you do not like what Client set you can always set custom values:
+ 
+```php
+<?php
+$options = new JRegistry();
+$options->set('customMessageId','aCustomMessageId');
+$options->set('timestamp',time());
+$options->set('contentType','text/plain');
+```
