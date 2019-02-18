@@ -28,7 +28,8 @@ Triggers on After TJQueue Processed : Integrator can use this different purpose 
 * [Expiration (TTL)](#expiration-ttl)
 * [Priority](#priority)
 * [Timestamp, Content type, Message id](#timestamp-content-type-message-id)
- 
+* [Topic](#topic)
+* [Message](#message)
 ## Delay 
 Message sent with a delay set is processed after the delay time exceed.
 Some brokers may not support it from scratch. 
@@ -81,4 +82,24 @@ $options = new JRegistry();
 $options->set('customMessageId','aCustomMessageId');
 $options->set('timestamp',time());
 $options->set('contentType','text/plain');
+
+```
+
+## Topic
+Name of the topic where you want to push the message. Ideally, the topic name should indicate the purpose of message. E.g After adding blog on site, users should be notified through email. In this case topic name should be `com_content.new.blog.email`. 
+
+```php
+<?php
+$options = new JRegistry();
+$options->set('topic','aNameOfTopic');
+```
+
+## Message
+A message data. 
+e.g ['foo', 'bar'] or {foo:"Something"} or Hello world etc. 
+
+```php
+<?php
+$options = new JRegistry();
+$options->set('message','aMessageData');
 ```
