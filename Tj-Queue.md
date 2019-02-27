@@ -18,15 +18,18 @@ E.g
 
 # Implementation Details
 ---
-## Produce message
+* [Produce Message](#produce-message)
+* [Consume Message](#consume-message)
+
+## Produce Message
 * [Message](#message)
+* [Property](#property)
 * [Delay](#delay)
 * [Expiration (TTL)](#expiration-ttl)
 * [Priority](#priority)
 * [Timestamp, Content type, Message id](#timestamp-content-type-message-id)
-* [Topic](#topic)
 
-## Message
+### Message
 A message data. 
 e.g ['foo', 'bar'] or {foo:"Something"} or Hello world etc. 
 
@@ -38,26 +41,46 @@ jimport('tjqueue.tjqueueproduce', JPATH_SITE . '/media');
 // Create object of message produce class
 $TJQueueProduce = new TJQueueProduce;
 
-
 // Set message body - This can be any data
 $messageBody = "This is message"
 $TJQueueProduce->message->setBody($messageBody);
-$TJQueueProduce->message->setProperty('client', 'core.email');
 
-// Save the message in queue
+// Push the message to queue
+$TJQueueProduce->produce();
+```
+### Property
+```php
+<?php
+use Media\TJQueue\TJQueueProduce;
+jimport('tjqueue.tjqueueproduce', JPATH_SITE . '/media');
+
+// Create object of message produce class
+$TJQueueProduce = new TJQueueProduce;
+
+$TJQueueProduce->message->setProperty('client', 'pluginName.consumeClassFileName');
+
+// Push the message to queue
 $TJQueueProduce->produce();
 ```
 
-## Delay 
+### Delay 
 Message sent with a delay set is processed after the delay time exceed.
 Some brokers may not support it from scratch. 
 
 ```php
 <?php
+use Media\TJQueue\TJQueueProduce;
+jimport('tjqueue.tjqueueproduce', JPATH_SITE . '/media');
+
+// Create object of message produce class
+$TJQueueProduce = new TJQueueProduce;
 $TJQueueProduce->message->setDelay(60); // seconds
+
+// Push the message to queue
+$TJQueueProduce->produce();
 ```
 
-## Expiration (TTL)
+### Expiration (TTL)
 
 The message may have an expiration or TTL (time to live). 
 The message is removed from the queue if the expiration exceeded but the message has not been consumed.
@@ -65,10 +88,18 @@ For example it make sense to send a forgot password email within first few minut
 
 ```php
 <?php
+use Media\TJQueue\TJQueueProduce;
+jimport('tjqueue.tjqueueproduce', JPATH_SITE . '/media');
+
+// Create object of message produce class
+$TJQueueProduce = new TJQueueProduce;
 $TJQueueProduce->message->setExpire(60); // seconds
+
+// Push the message to queue
+$TJQueueProduce->produce();
 ```
 
-## Priority 
+### Priority 
 
 You can set a priority If you want a message to be processed quicker than other messages in the queue.
 Client defines five priority constants:
@@ -81,10 +112,18 @@ Client defines five priority constants:
 
 ```php
 <?php
+use Media\TJQueue\TJQueueProduce;
+jimport('tjqueue.tjqueueproduce', JPATH_SITE . '/media');
+
+// Create object of message produce class
+$TJQueueProduce = new TJQueueProduce;
 $TJQueueProduce->message->setMessagePriority('NORMAL'); 
+
+// Push the message to queue
+$TJQueueProduce->produce();
 ```
 
-## Timestamp, Content type, Message id
+### Timestamp, Content type, Message id
 
 Those are self describing things. 
 Usually they are set by Client so you don't have to worry about them. 
@@ -92,11 +131,19 @@ If you do not like what Client set you can always set custom values:
  
 ```php
 <?php
-$options = new JRegistry();
+use Media\TJQueue\TJQueueProduce;
+jimport('tjqueue.tjqueueproduce', JPATH_SITE . '/media');
+
+// Create object of message produce class
+$TJQueueProduce = new TJQueueProduce;
+
 $TJQueueProduce->message->setCustomMessageId('aCustomMessageId'); 
 $TJQueueProduce->message->setTimestamp(time()); 
 $TJQueueProduce->message->setContentType('text/plain'); 
+
+// Push the message to queue
+$TJQueueProduce->produce();
 ```
 
-## Topic
+## Consume Message
 Name of the topic where you want to push the message. Ideally, the topic name should indicate the purpose of message. E.g After adding blog on site, users should be notified through email. In this case topic name should be `com_content.new.blog.email`. 
