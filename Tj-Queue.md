@@ -146,4 +146,15 @@ $TJQueueProduce->produce();
 ```
 
 ## Consume Message
-Name of the topic where you want to push the message. Ideally, the topic name should indicate the purpose of message. E.g After adding blog on site, users should be notified through email. In this case topic name should be `com_content.new.blog.email`. 
+Consume will dequeue the message and send it to consumer. 
+- [Cron setup](cron-setup)
+- [Consumer Implementation](xonsumer-implementation)
+
+### Cron Setup
+TJQueue comes with default Joomla cli script which dequeue the message and send the to consume class. It derive the consume class name from client which set in message property. 
+E.g property value set to 'core.email'
+Here 'core' is name of plugin group of tjqueue and email file name which is loadeted inside plugins/{pluginName}/consumers/email.php
+
+### Consumer implementation
+
+
